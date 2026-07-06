@@ -1,39 +1,17 @@
 # Context Packager
 
-![stack](https://img.shields.io/badge/stack-Python-7c3aed?style=flat-square) ![python](https://img.shields.io/badge/python-3.11-0891b2?style=flat-square) ![license](https://img.shields.io/badge/license-MIT-b45309?style=flat-square) ![ci](https://img.shields.io/badge/ci-GitHub%20Actions-be185d?style=flat-square)
+Build token-aware context bundles for code review, debugging, and handoff prompts.
 
 ![Context Packager cover](assets/readme-cover.svg)
 
-Build token-aware context bundles for LLM code review and debugging.
+## The habit
 
-## Use case
-
-- quick local checks around context engineering
-- small CI jobs where a readable report is enough
-- review workflows that need deterministic output
-- examples based on `examples/notes.md`
-
-## Local setup
+Instead of pasting a whole repo into a prompt, package the files that fit the budget and keep the bundle readable.
 
 ```bash
 git clone https://github.com/mertefekurt/context-packager.git
 cd context-packager
-python -m venv .venv
-source .venv/bin/activate
 python -m pip install -e ".[dev]"
-```
-
-## CLI
-
-```bash
-context-packager examples/notes.md
-```
-
-## Quality check
-
-```bash
-python -m pip install -e ".[dev]"
-ruff check .
-pytest
-python -m context_packager --help
+context-packager build examples --max-tokens 1200
+context-packager build examples --max-tokens 1200 --json
 ```
