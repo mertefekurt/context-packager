@@ -1,45 +1,39 @@
-![context-packager banner](assets/banner.svg)
+# Context Packager
 
-# context-packager
+![stack](https://img.shields.io/badge/stack-Python-7c3aed?style=flat-square) ![python](https://img.shields.io/badge/python-3.11-0891b2?style=flat-square) ![license](https://img.shields.io/badge/license-MIT-b45309?style=flat-square) ![ci](https://img.shields.io/badge/ci-GitHub%20Actions-be185d?style=flat-square)
 
-`context-packager` builds small, reviewable context bundles for LLM-assisted debugging, code review, and
-handoff notes. Point it at a folder and it chooses readable files until the token budget is full.
+![Context Packager cover](assets/readme-cover.svg)
 
-**Why it exists.** AI tools get worse when the prompt contains everything. This CLI creates a deliberately
-bounded context pack with a manifest, skipped-file notes, and a clear token estimate.
+Build token-aware context bundles for LLM code review and debugging.
 
-```bash
-pip install -e ".[dev]"
-context-packager build src --max-tokens 900 --ext .py --ext .md
-```
+## Use case
 
-The output is Markdown by default, so it can be pasted into an issue, PR comment, or LLM session.
+- quick local checks around context engineering
+- small CI jobs where a readable report is enough
+- review workflows that need deterministic output
+- examples based on `examples/notes.md`
 
-### Workflow
-
-```mermaid
-flowchart LR
-    A[project folder] --> B[file filter]
-    B --> C[token estimate]
-    C --> D[ranked bundle]
-    D --> E[markdown or json]
-```
-
-### CLI
-
-| option | purpose |
-| --- | --- |
-| `build PATH` | scan a directory and emit a context bundle |
-| `--max-tokens` | stop adding files once the budget is reached |
-| `--ext` | include one or more extensions |
-| `--json` | return machine-readable manifest data |
-
-### Tests
+## Local setup
 
 ```bash
+git clone https://github.com/mertefekurt/context-packager.git
+cd context-packager
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -e ".[dev]"
+```
+
+## CLI
+
+```bash
+context-packager examples/notes.md
+```
+
+## Quality check
+
+```bash
+python -m pip install -e ".[dev]"
 ruff check .
 pytest
 python -m context_packager --help
 ```
-
-MIT licensed.
