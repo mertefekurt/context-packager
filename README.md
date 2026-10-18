@@ -1,22 +1,12 @@
 # Context Packager
 
-Token-aware context bundles for review and debugging.
-
 ![Context Packager cover](assets/readme-cover.svg)
 
-## Processing path
+Build token-aware context bundles for LLM code review and debugging.
 
-![Workflow diagram](assets/readme-diagram.svg)
+`Python`
 
-## Reading notes
-
-A few choices worth keeping in mind:
-
-- Designed as a focused model evaluation repo.
-- Keeps setup short.
-- Prioritizes readable output over infrastructure.
-
-## Try the sample
+## Start here
 
 ```bash
 git clone https://github.com/mertefekurt/context-packager.git
@@ -25,7 +15,7 @@ python -m pip install -e ".[dev]"
 context-packager build examples --max-tokens 1200
 ```
 
-## Code trail
+## Project map
 
 ```text
 .github/        CI workflow
@@ -33,3 +23,9 @@ examples/       sample inputs
 src/            package source
 tests/          test coverage
 ```
+
+## Repository
+
+[Open the source on GitHub →](https://github.com/mertefekurt/context-packager)
+
+[MIT License](LICENSE)
