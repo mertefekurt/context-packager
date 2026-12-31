@@ -1,31 +1,56 @@
-# Context Packager
+# context-packager
 
-![Context Packager cover](assets/readme-cover.svg)
+Collects project files into one Markdown document that fits a token budget, ready to paste into an LLM.
 
-Build token-aware context bundles for LLM code review and debugging.
+## Install
 
-`Python`
-
-## Start here
+Requires Python 3.11 or newer.
 
 ```bash
 git clone https://github.com/mertefekurt/context-packager.git
 cd context-packager
-python -m pip install -e ".[dev]"
-context-packager build examples --max-tokens 1200
+python -m pip install .
 ```
 
-## Project map
+## Example
+
+```bash
+context-packager build examples
+```
+
+````text
+# Context Pack
+
+root: `examples`
+tokens: `11/1600`
+
+## Files
+
+### notes.md
+estimated tokens: `11`
 
 ```text
-.github/        CI workflow
-examples/       sample inputs
-src/            package source
-tests/          test coverage
+# Incident note
+
+API returns 502 after deploy.
+```
+````
+
+## Details
+
+- `--max-tokens` sets the budget. Files that do not fit are listed as skipped.
+- `--ext` chooses which file extensions to include.
+- `--json` prints structured output.
+- Token counts are estimated from words and characters.
+- Point it at a directory, not a single file, and check the result for secrets before sharing it.
+
+## Development
+
+```bash
+python -m pip install -e ".[dev]"
+pytest
 ```
 
-## Repository
+## License
 
-[Open the source on GitHub →](https://github.com/mertefekurt/context-packager)
-
-[MIT License](LICENSE)
+[MIT](LICENSE)
